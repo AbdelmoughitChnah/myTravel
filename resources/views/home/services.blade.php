@@ -13,12 +13,12 @@ Author URL: http://w3layouts.com
   <link href="//fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <!-- Template CSS -->
-  <link rel="stylesheet" href="assets/css/style-starter.css">
+  <link rel="stylesheet" href="/assets/css/style-starter.css">
 </head>
 
 <body>
   <!--header-->
-  @extends("layout.navbar")
+  @include("layout.navbar")
   <!--/header-->
   <!--/inner-page-->
 
@@ -27,7 +27,7 @@ Author URL: http://w3layouts.com
   <section class="w3l-breadcrumb">
     <div class="container">
       <ul class="breadcrumbs-custom-path">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li class="active"><span class="fa fa-arrow-right mx-2" aria-hidden="true"></span> Services</li>
       </ul>
     </div>
@@ -67,7 +67,7 @@ Author URL: http://w3layouts.com
             </div>
           </div>
           <div class="col-6 cwp23-img mt-lg-0 mt-5">
-            <img src="assets/images/bg3.jpg" alt="" class="radius-image img-fluid">
+            <img src="/assets/images/bg3.jpg" alt="" class="radius-image img-fluid">
           </div>
         </div>
       </div>
@@ -198,7 +198,7 @@ Author URL: http://w3layouts.com
   </section>
   <!-- //w3l-content-4-->
   <!-- footer -->
-    @extends("layout.footer")
+    @include("layout.footer")
   
 
 </body>

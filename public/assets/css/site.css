@@ -1,0 +1,15 @@
+#site-header .account-links .nav-link,
+#site-header .account-links .btn { color: #fff; }
+#site-header.nav-fixed .account-links .nav-link,
+#site-header.nav-fixed .account-links .btn { color: var(--heading-color); }
+#site-header .account-links .btn { border: 1px solid currentColor; }
+.w3l-footer-29-main h2 { color: #fff; }
+.w3l-footer-29-main p { color: #b5b5b5; }
+.w3l-footer-29-main a:focus-visible,
+#site-header a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 991px) {
+    #site-header .account-links { padding: .75rem 0; }
+    #site-header .account-links .nav-link,
+    #site-header .account-links .btn { color: var(--heading-color); }
+    #site-header .navbar-collapse { max-height: 75vh; overflow-y: auto; }
+}

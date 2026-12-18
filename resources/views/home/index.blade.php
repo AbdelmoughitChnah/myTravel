@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zxx">
+<html lang="en">
 
 <head>
   <!-- Required meta tags -->
@@ -9,12 +9,13 @@
   <link href="//fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Template CSS -->
-  <link rel="stylesheet" href="assets/css/style-starter.css">
+  <link rel="stylesheet" href="/assets/css/style-starter.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 
 <body>
   <!--header-->
-  @extends("layout.navbar")
+  @include("layout.navbar")
   <!--/header-->
   <!-- main-slider -->
   <section class="w3l-main-slider" id="home">
@@ -124,7 +125,7 @@
                 <span class="fa fa-users"></span>
               </div>
               <div class="info">
-                <h4><a href="#url">WE ARE THE EXPERTS</a></h4>
+                <h4><a href="/aboutUs">WE ARE THE EXPERTS</a></h4>
               </div>
             </div>
             <p class="mt-3">We will only recommend products and services we have first-hand knowledge of.</p>
@@ -137,7 +138,7 @@
                 <span class="fa fa-shield"></span>
               </div>
               <div class="info">
-                <h4><a href="#url">WE TAKE RESPONSIBILITY</a></h4>
+                <h4><a href="/aboutUs">WE TAKE RESPONSIBILITY</a></h4>
               </div>
             </div>
             <p class="mt-3">We don't turn a blind eye to problems faced in Tanzania, but instead try being part of the
@@ -151,7 +152,7 @@
                 <span class="fa fa-globe"></span>
               </div>
               <div class="info">
-                <h4><a href="#url">TAILOR-MADE TOUR </a></h4>
+                <h4><a href="/aboutUs">TAILOR-MADE TOUR </a></h4>
               </div>
             </div>
             <p class="mt-3">Our tours can be tailored or built completely from scratch to suit your needs.</p>
@@ -217,15 +218,13 @@
     <div class="container py-lg-5 py-md-4 py-2">
       <div class="row bottom-ab-grids">
         <div class="col-lg-6 bottom-ab-left align-self">
-          <span class="title-subhny mb-2">Wildlive</span>
-          <h3 class="title-w3l mb-4">Help make this world a fairer place for all animals.</h3>
-          <p class="">Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-            faucibus orci luctus et ultrices posuere cubilia acere aperiam sequi optio consectetur adipisicing
-            dolor et amet. </p>
+          <span class="title-subhny mb-2">Travel thoughtfully</span>
+          <h3 class="title-w3l mb-4">Make room for wildlife and local culture.</h3>
+          <p>Plan a trip that respects the places you visit. Ask our team about park guidelines, local customs and ways to reduce your impact while exploring Tanzania.</p>
           <ul class="cont-4 mt-4">
-            <li><span class="fa fa-check"></span>Pellen tesque libero ut justo</li>
-            <li><span class="fa fa-check"></span>Lorem ipsum dolor sit amet elit</li>
-            <li><span class="fa fa-check"></span>Pellen tesque libero ut justo</li>
+            <li><span class="fa fa-check"></span>Respect wildlife and keep a safe distance</li>
+            <li><span class="fa fa-check"></span>Learn about local traditions</li>
+            <li><span class="fa fa-check"></span>Follow your guide and park rules</li>
           </ul>
         </div>
         <div class="col-lg-6 bottom-right-grids pl-lg-5 mt-lg-0 mt-5">
@@ -271,128 +270,18 @@
       <div class="container py-lg-5 py-md-4 pt-2 pb-5">
         <h6 class="title-subhny text-center">Reviews</h6>
         <h3 class="title-w3l text-center mb-md-5 mb-4">Testimonials</h3>
-        <div id="owl-demo2" class="owl-carousel owl-theme mt-4 py-md-2 mb-md-4">
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Pellen tesque libero ut justo</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team1.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>Johnson william</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Lorem ipsum dolor sit amet</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team2.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>Alexander sakura</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Pellen tesque libero ut justo</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team3.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>John wilson</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Lorem ipsum dolor sit amet</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team4.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>Julia sakura</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Pellen tesque libero ut justo</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team5.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>John wilson</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimonial-content">
-              <div class="testimonial">
-                <blockquote>
-                  <q>Lorem ipsum dolor sit amet.</q>
-                </blockquote>
-                <p>Lorem ipsum dolor sit amet elit. hic odio tenetur. ante ipsum primis in
-                  faucibus orci luctus et ultrices posuere,tesque libero ut justo Semper.</p>
-              </div>
-              <div class="bottom-info mt-4">
-                <a class="comment-img" href="#url"><img src="/assets/images/team3.jpg" class="img-responsive"
-                    alt="placeholder image"></a>
-                <div class="people-info align-self">
-                  <h3>Julia sakura</h3>
-                  <p class="identity">Example City</p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div id="owl-demo2" class="owl-carousel owl-theme mt-4">
+          @foreach($reviews as $review)
+          <article class="item"><div class="testimonial-content"><div class="testimonial"><p>{{ $review->rating }} / 5</p><blockquote><q>{{ $review->body }}</q></blockquote></div><div class="bottom-info mt-4"><div class="people-info align-self"><h3>{{ $review->user->name }}</h3><p>{{ $review->created_at->format('M Y') }}</p></div></div></div></article>
+          @endforeach
         </div>
+        @if($reviews->isEmpty())<p class="text-center">Share the first traveler review.</p>@endif
       </div>
     </div>
-    <h1 style="text-align: center; "><a href="{{route('reviewsUser')}}">Add ur review</a></h1>
+    <h1 style="text-align: center; "><a href="{{route('reviewsUser')}}">Read and share reviews</a></h1>
   </section>
   <!-- //testimonials section -->
-  @extends("layout.footer")
+  @include("layout.footer")
 
  
 

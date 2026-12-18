@@ -1,142 +1,29 @@
-<!doctype html>
-<html lang="zxx">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Wildlive Animals Category Bootstrap Responsive Web Template | Contact :: W3Layouts </title>
-    <link href="//fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style-starter.css">
-</head>
-
-<body>
-    @include("layout.navbar")
-    <div class="inner-banner">
-    </div>
-    @if(session('error'))
-    <div class="alert alert-danger">
-        {{ session('error') }}
-    </div>
-    @endif
-
-    <section class="w3l-breadcrumb">
-        <div class="container">
-            <ul class="breadcrumbs-custom-path">
-                <li><a href="{{route('dashboardUser')}}">Home</a></li>
-                <li class="active"><span class="fa fa-arrow-right mx-2" aria-hidden="true"></span> Reservation</li>
-            </ul>
-        </div>
-        <h2 class="mb-4">Reservation Details</h2>
-        <table class="table table-bordered table-striped table-hover">
-            <tbody>
-                <tr>
-                    <th scope="row">
-                        <h4>First Name</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->fname }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Last Name</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->lname }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Country of Residence</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->countryOfResidence }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Phone Number</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->phoneNumber }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Email</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->email }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Date of Reservation</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->dateReservation }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Number of Nights</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->numberNight }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Number of Adults</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->numberOfAdults }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>Number of Children</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->numberOfChilds }}</h5>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <h4>How Did You Know About Us?</h4>
-                    </th>
-                    <td>
-                        <h5>{{ $reservation->howdiduknowaboutus }}</h5>
-                    </td>
-                </tr>
-            </tbody>
-
-
-        </table>
-
-        @if(Auth::check()){
-        <p style="text-align: center;">
-            <button type="submit" class="btn btn-danger" style=" margin-bottom: 20px; margin-left: 10px;"> <a href="#" onclick="event.preventDefault(); document.getElementById('delete-reservation-form').submit();" style="color: white;">
-                    Delete Reservation
-                </a></button>
-            <button type="submit" class="btn btn-danger" style=" margin-bottom: 20px; margin-left: 10px;"><a href="{{ route('editreservationUser', $reservation->id) }}" style="color: white; ">Update Reservation</a></button>
-        <form id="delete-reservation-form" action="{{ route('deletereservationUser', $reservation->id) }}" method="POST" style="display: none;">
-            @csrf
-            @method('delete')
-        </form>
-        </p>
-        }
-
-        @endif
-        <!-- Hidden form for the DELETE request -->
-
-
-        </div>
-    </section>
-
-    @include('layout.footer')
-    <script src="/assets/js/bootstrap.min.js"></script>
-
-</body>
-
-</html>
+@extends('layout.public')
+@section('title', 'Reservation #'.$reservation->id.' | MyTravel')
+@section('content')
+<h1>Reservation Details</h1><p class="my-3">Reservation #{{ $reservation->id }} · <strong>{{ ucfirst($reservation->status) }}</strong></p>
+<div class="table-responsive"><table class="table table-bordered"><tbody>
+<tr><th>Trip</th><td>{{ $reservation->trip?->title ?? 'Custom trip' }}</td></tr>
+@foreach(['fname' => 'First name', 'lname' => 'Last name', 'countryOfResidence' => 'Country of residence', 'phoneNumber' => 'Phone number', 'email' => 'Email', 'dateReservation' => 'Arrival date', 'numberNight' => 'Nights', 'numberOfAdults' => 'Adults', 'numberOfChilds' => 'Children', 'howdiduknowaboutus' => 'How you heard about us'] as $field => $label)
+<tr><th>{{ $label }}</th><td>{{ $reservation->$field ?? '—' }}</td></tr>
+@endforeach
+</tbody></table></div>
+@if($reservation->status === 'pending')<p class="mb-3">Your request is pending. Our team will contact you to confirm availability and your quote.</p>@endif
+<div class="action-row">
+@if($reservation->status !== 'cancelled')
+<a class="btn btn-primary" href="{{ route('editreservationUser', $reservation->id) }}">Update Reservation</a>
+<form method="POST" action="{{ route('reservation.cancel', $reservation->id) }}" onsubmit="return confirm('Cancel this reservation?')">@csrf<button class="btn btn-outline-danger">Cancel reservation</button></form>
+@endif
+@if(auth()->user()->isAdmin === 1)
+<form action="{{ route('deletereservationUser', $reservation->id) }}" method="POST" onsubmit="return confirm('Permanently delete this reservation?')">@csrf @method('DELETE')<button class="btn btn-danger">Delete Reservation</button></form>
+<a href="{{ route('admin.reservations') }}">All reservations</a>
+@else
+<a href="{{ route('userprofile') }}">My reservations</a>
+@endif
+</div>
+@if(auth()->user()->isAdmin === 1 && $reservation->status !== 'cancelled')
+<form method="POST" action="{{ route('admin.reservations.status', $reservation) }}" class="mt-4">@csrf @method('PUT')
+<label for="status">Reservation status</label><select class="form-control" id="status" name="status"><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option></select><button class="btn btn-primary mt-3">Save status</button>
+</form>
+@endif
+@endsection

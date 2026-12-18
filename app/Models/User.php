@@ -21,7 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'isAdmin'
+        'isAdmin',
     ];
 
     /**
@@ -42,6 +42,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'isAdmin' => 'integer',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];

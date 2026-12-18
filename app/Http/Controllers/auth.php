@@ -10,14 +10,15 @@ class auth extends Controller
 {
     public function register()
     {
-        return view("Authpages.register");
+        return view('Authpages.register');
     }
-    public function registerUser(Request  $request)
+
+    public function registerUser(Request $request)
     {
         $request->validate([
             'nameUser' => 'required|string|max:255',
             'emailUser' => 'required|email|unique:users,email',
-            'passUser' => 'required|min:8|confirmed',
+            'passUser' => 'required|string|min:8|confirmed',
         ]);
         $user = User::create([
             'name' => $request->input('nameUser'),
@@ -25,17 +26,19 @@ class auth extends Controller
             'password' => bcrypt($request->input('passUser')), // Hash the password
         ]);
 
-        return redirect()->route('login')->with('user', $user);
+        return redirect()->route('login')->with('success', 'Account created. Please log in.');
     }
+
     public function login()
     {
-        return view("Authpages.login");
+        return view('Authpages.login');
     }
+
     public function loginUser(Request $request)
     {
         $request->validate([
             'emailUser' => 'required|email',
-            'passUser' => 'required|min:8',
+            'passUser' => 'required|string',
         ]);
 
         // Attempt to log in using the credentials provided
@@ -45,9 +48,11 @@ class auth extends Controller
         ];
 
         if (FacadesAuth::attempt($credentials)) {
-            return redirect()->route('dashboardUser')->with('success', 'Login successful!');
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('dashboardUser'))->with('success', 'Login successful!');
         } else {
-            return redirect()->back()->withErrors(['loginError' => 'Invalid email or password']);
+            return redirect()->back()->withErrors(['loginError' => 'Invalid email or password'])->withInput($request->only('emailUser'));
         }
     }
 
@@ -56,6 +61,7 @@ class auth extends Controller
         FacadesAuth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login')->with('success', 'You have been logged out successfully!');
     }
 }

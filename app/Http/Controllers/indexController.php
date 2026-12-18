@@ -2,47 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Models\reservation;
+use App\Models\Review;
 use Illuminate\Http\Request;
 
 class indexController extends Controller
 {
     public function index()
     {
-        return view("home.index");
+        return view('home.index', ['reviews' => Review::with('user')->latest('id')->take(6)->get()]);
     }
+
     public function aboutus()
     {
         return view('home.about');
     }
-    public function services()
+
+    public function userprofile(Request $request)
     {
-        return view("home.services");
+        $user = $request->user();
+
+        return view('home.userProfile', [
+            'user' => $user,
+            'reservations' => reservation::with('trip')->where('user_id', $user->id)->latest('id')->paginate(10),
+        ]);
     }
-    public function servicessafaris()
-    {
-        return view("home.safaris");
-    }
-    public function servicestrekking()
-    {
-        return view("home.trekking");
-    }
-    public function servicesbeach()
-    {
-        return view("home.beach");
-    }
-    public function userprofile($id)
-    {
-        $user = User::find($id);
-        return view("home.userProfile"  , ["user"=>$user]);
-    }
+
     public function contactUs()
     {
-        return view("home.contact");
+        return view('home.contact');
     }
-    public function reviews()
-    {
-        return view('home.reviews');
-    }
-    public function addreviews() {}
 }

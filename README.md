@@ -1,69 +1,85 @@
 # MyTravel
 
-A Laravel travel reservation web application exploring trip discovery, user accounts, booking workflows and administrative management.
+A Laravel travel reservation application for Tanzania safaris, mountain treks and beach holidays.
 
-## Features
+## Implemented features
 
-- Travel service pages for safaris, trekking and beach trips.
-- User registration, login and profile pages.
-- Reservation creation, viewing, editing and deletion routes.
-- Administrative dashboard, user and trip management.
-- Review submission routes.
+- Public trip catalog, category filters, search and individual trip pages.
+- Registration, login, logout, profile editing and password recovery.
+- Reservations linked to trips, repeat bookings, validated edits, owner cancellation and booking history.
+- Administrator confirmation and cancellation; edited bookings return to pending confirmation.
+- Trip creation, editing, availability controls, archival and restoration. Archived trips retain their existing reservations.
+- Public traveler reviews with one review per account, owner editing/deletion and admin moderation.
+- Contact form with a persistent, private administrator inbox and open/resolved status.
+- Administrator dashboard, user role management, account creation and user deletion with self-lockout protection.
+- Pagination, mobile navigation, theme selection, CSRF protection and request throttling.
 
-## Technology stack
+Reservations are requests for an itinerary and quote. The application does not collect payment or automatically guarantee trip availability.
 
-PHP 8.2+ · Laravel 11 · Blade · MySQL · Vite · Tailwind CSS
+## Local setup
 
-The repository uses Laravel's MVC structure, database migrations, custom middleware and Pest test tooling.
+Requires PHP 8.2+ with PDO SQLite or MySQL, Composer, Node.js and npm.
 
-## Local development
-
-Prerequisites: PHP 8.2+, Composer, Node.js, npm and a local MySQL server.
-
-```bash
-git clone https://github.com/abdo-ch9/myTravel.git
-cd myTravel
+```powershell
 composer install
 npm ci
-cp .env.example .env
+Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp` if needed.
+Choose a database in `.env`. For SQLite, set `DB_CONNECTION=sqlite`, remove/comment out `DB_DATABASE`, and create the database file:
 
-Create an empty local MySQL database and set the database name, host, username and password in `.env`. Never commit that file.
-
-```bash
-php artisan migrate
-php artisan serve
+```powershell
+New-Item database/database.sqlite -ItemType File
 ```
 
-In another terminal:
+For MySQL, create an empty database and configure `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD`. Keep `.env` private.
 
-```bash
-npm run dev
+```powershell
+php artisan migrate --seed
+npm run build
+php artisan serve --host=127.0.0.1 --port=8010
 ```
 
-Open http://127.0.0.1:8000. Run `php artisan test` to execute the included test suite, and `npm run build` to build frontend assets.
+Open http://127.0.0.1:8010. Set `APP_URL=http://127.0.0.1:8010` in `.env` for links generated outside HTTP requests. The seed command creates three starter itineraries without creating users or shared passwords. Running the seeder again preserves existing trip edits.
 
-## Project structure
+The Blade pages use the assets in `public/assets`. Use `npm run dev` when developing the Vite assets, or `composer run dev` to start Laravel, the queue worker and Vite together. The combined command omits the optional Pail log viewer because Pail requires `pcntl`, which is unavailable on Windows.
+
+## Administrator access
+
+Create the first administrator interactively:
+
+```powershell
+php artisan admin:create owner@example.com --name="Site Owner"
+```
+
+The command prompts for and hashes your password. Log in through `/login`, then open `/admin/dashboard`. Additional administrators can be created from the Users page. Administrators cannot delete their own accounts or remove their own administrator role.
+
+## Email and contact workflow
+
+The default `MAIL_MAILER=log` writes password reset emails to `storage/logs/laravel.log`; it does not send real email. Configure an SMTP provider using Laravel's `MAIL_*` environment settings to enable real delivery. Password reset tokens expire after 60 minutes and can be used once.
+
+Contact submissions are saved in the administrator Inbox. Administrators can read messages, open a reply in their email application, and mark conversations resolved or reopen them. Submissions are never sent to the template vendor.
+
+## Verification
+
+```powershell
+php artisan test
+npm run build
+php artisan view:cache
+composer validate --no-check-publish
+```
+
+Feature tests use an isolated in-memory SQLite database. See [docs/verification.md](docs/verification.md) for the tested workflows and environment limits.
+
+## Structure
 
 ```text
-app/Http/Controllers/   Application controllers
-app/Http/Middleware/    Custom access-control middleware
-routes/web.php          Web routes
-resources/              Views and frontend assets
-database/migrations/    Database schema
-tests/                  Automated test scaffolding
+app/Http/Controllers/   HTTP handlers and validation
+app/Models/             Users, trips, reservations, reviews and messages
+routes/                 HTTP routes and the admin creation command
+resources/views/        Public and administrator Blade pages
+public/assets/          Bundled styles, scripts, fonts and imagery
+database/               Migrations and starter trip seeder
+tests/Feature/          Integration and access-control tests
 ```
-
-## Engineering roadmap
-
-- Review reservation ownership and administrator authorization.
-- Use appropriate HTTP methods and CSRF protection for registration and other state-changing operations.
-- Add integration tests for registration, reservations and role-based access.
-- Validate migrations and review workflows on a fresh local database.
-
-## Status
-
-Learning and portfolio project. Setup, test results and security controls require verification before deployment with real user information.

@@ -12,7 +12,7 @@
 
 <body>
     <!--header-->
-    @extends("layout.navbar")
+    @include("layout.navbar")
     <!--/inner-page-->
 
     <div class="inner-banner">
@@ -20,7 +20,7 @@
     <section class="w3l-breadcrumb">
         <div class="container">
             <ul class="breadcrumbs-custom-path">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="/">Home</a></li>
                 <li class="active"><span class="fa fa-arrow-right mx-2" aria-hidden="true"></span> Reservation</li>
             </ul>
         </div>
@@ -51,7 +51,7 @@
         }
     </script>
   
-  @extends("layout.footer")
+  @include("layout.footer")
     
 
 </body>
