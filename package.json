@@ -1,8 +1,12 @@
 {
     "private": true,
     "type": "module",
+    "engines": {
+        "node": "22.x"
+    },
     "scripts": {
         "build": "vite build",
+        "build:vercel": "npm run build && node deployment/build-static.mjs",
         "dev": "vite"
     },
     "devDependencies": {

@@ -47,6 +47,8 @@ The Blade pages use the assets in `public/assets`. Use `npm run dev` when develo
 
 ## Administrator access
 
+For hosting on Vercel, see [docs/vercel-deployment.md](docs/vercel-deployment.md).
+
 Create the first administrator interactively:
 
 ```powershell
