@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\reservation;
+use App\Models\Reservation;
 use App\Models\Review;
 use Illuminate\Http\Request;
 
-class indexController extends Controller
+class PageController extends Controller
 {
     public function index()
     {
-        return view('home.index', ['reviews' => Review::with('user')->latest('id')->take(6)->get()]);
+        return view('home.index', ['reviews' => Review::with('user:id,name')->latest('id')->take(6)->get()]);
     }
 
     public function aboutus()
@@ -24,7 +24,7 @@ class indexController extends Controller
 
         return view('home.userProfile', [
             'user' => $user,
-            'reservations' => reservation::with('trip')->where('user_id', $user->id)->latest('id')->paginate(10),
+            'reservations' => Reservation::with('trip')->where('user_id', $user->id)->latest('id')->paginate(10),
         ]);
     }
 

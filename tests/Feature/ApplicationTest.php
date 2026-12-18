@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\reservation;
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -50,7 +50,7 @@ it('renders the current users profile', function () {
 it('creates and updates a booking without an optional referral', function () {
     $user = User::factory()->create();
     $this->actingAs($user)->post('/reservation/store', bookingData())->assertSessionHasNoErrors()->assertRedirect();
-    $booking = reservation::firstOrFail();
+    $booking = Reservation::firstOrFail();
     expect($booking->user_id)->toBe($user->id);
     $this->get('/reservation/'.$booking->id)->assertOk()->assertSee('Test')->assertDontSee('Delete Reservation');
     $this->get('/reservation/'.$booking->id.'/edit')->assertOk();
@@ -65,7 +65,7 @@ it('creates and updates a booking without an optional referral', function () {
 
 it('blocks access to other travelers bookings', function () {
     $owner = User::factory()->create();
-    $booking = reservation::create([...bookingData(), 'user_id' => $owner->id]);
+    $booking = Reservation::create([...bookingData(), 'user_id' => $owner->id]);
     $this->actingAs(User::factory()->create());
     $this->get('/reservation/'.$booking->id)->assertNotFound();
     $this->get('/reservation/'.$booking->id.'/edit')->assertNotFound();
@@ -94,7 +94,7 @@ it('renders admin pages and allows admins to manage bookings and accounts', func
     ])->assertSessionHasNoErrors()->assertRedirect('/admin/users');
     expect(User::where('email', 'admin@example.test')->firstOrFail()->isAdmin)->toBe(1);
     $owner = User::factory()->create();
-    $booking = reservation::create([...bookingData(), 'user_id' => $owner->id]);
+    $booking = Reservation::create([...bookingData(), 'user_id' => $owner->id]);
     $this->get('/reservation/'.$booking->id)->assertOk()->assertSee('Delete Reservation');
     $this->delete('/reservation/'.$booking->id.'/delete')->assertRedirect('/reservation');
     $this->assertDatabaseMissing('reservations', ['id' => $booking->id]);

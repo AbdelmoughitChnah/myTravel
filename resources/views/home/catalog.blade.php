@@ -12,7 +12,7 @@
 @forelse($trips as $trip)
     <div class="col-md-6 col-lg-4 mb-4">
         <article class="card h-100">
-            <img src="/assets/images/{{ ['safaris' => 'b1.jpg', 'trekking' => 'climbing-kilimanjaro.jpg', 'beach' => 'bg3.jpg'][$trip->category] }}" class="card-img-top" style="height:210px;object-fit:cover" alt="{{ \App\Models\Trip::CATEGORIES[$trip->category] }} destination">
+            <img loading="lazy" decoding="async" src="/assets/images/{{ ['safaris' => 'b1.jpg', 'trekking' => 'climbing-kilimanjaro.jpg', 'beach' => 'bg3.jpg'][$trip->category] }}" class="card-img-top" style="height:210px;object-fit:cover" alt="{{ \App\Models\Trip::CATEGORIES[$trip->category] }} destination">
             <div class="card-body"><p>{{ \App\Models\Trip::CATEGORIES[$trip->category] }} · {{ $trip->duration_nights }} nights</p><h2 class="card-title my-2">{{ $trip->title }}</h2><p>{{ \Illuminate\Support\Str::limit($trip->description, 150) }}</p><a class="btn btn-primary mt-3" href="{{ route('trip.show', $trip->slug) }}">View trip</a></div>
         </article>
     </div>

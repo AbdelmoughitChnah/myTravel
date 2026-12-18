@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
-use App\Models\reservation;
+use App\Models\Reservation;
 use App\Models\Review;
 use App\Models\Trip;
 use App\Models\User;
@@ -21,10 +21,10 @@ class ManagementController extends Controller
             'counts' => [
                 'Travelers' => User::where('isAdmin', 0)->count(),
                 'Active trips' => Trip::where('is_active', true)->count(),
-                'Pending reservations' => reservation::where('status', 'pending')->count(),
+                'Pending reservations' => Reservation::where('status', 'pending')->count(),
                 'Open messages' => ContactMessage::whereNull('resolved_at')->count(),
             ],
-            'recent' => reservation::with('trip')->latest('id')->take(5)->get(),
+            'recent' => Reservation::with('trip')->latest('id')->take(5)->get(),
             'recentMessages' => ContactMessage::latest('id')->take(5)->get(),
         ]);
     }
@@ -76,7 +76,7 @@ class ManagementController extends Controller
     public function reservations(Request $request)
     {
         $data = $request->validate(['status' => ['nullable', Rule::in(['pending', 'confirmed', 'cancelled'])]]);
-        $query = reservation::with(['trip', 'user'])->latest('id');
+        $query = Reservation::with('trip')->latest('id');
         if (! empty($data['status'])) {
             $query->where('status', $data['status']);
         }
@@ -84,11 +84,11 @@ class ManagementController extends Controller
         return view('adminDashboard.admintrips', ['reservations' => $query->paginate(15)->withQueryString()]);
     }
 
-    public function status(Request $request, reservation $reservation)
+    public function status(Request $request, Reservation $reservation)
     {
         $data = $request->validate(['status' => ['required', Rule::in(['confirmed', 'cancelled'])]]);
         DB::transaction(function () use ($reservation, $data) {
-            $booking = reservation::whereKey($reservation->id)->lockForUpdate()->firstOrFail();
+            $booking = Reservation::whereKey($reservation->id)->lockForUpdate()->firstOrFail();
             if ($booking->status === 'cancelled') {
                 throw ValidationException::withMessages(['status' => 'A cancelled reservation cannot be reopened.']);
             }
@@ -165,6 +165,6 @@ class ManagementController extends Controller
 
     public function reviews()
     {
-        return view('adminDashboard.reviews', ['reviews' => Review::with('user')->latest('id')->paginate(15)]);
+        return view('adminDashboard.reviews', ['reviews' => Review::with('user:id,name')->latest('id')->paginate(15)]);
     }
 }

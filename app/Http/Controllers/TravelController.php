@@ -24,8 +24,8 @@ class TravelController extends Controller
         }
         if ($search = trim($filters['q'] ?? '')) {
             $query->where(function ($query) use ($search) {
-                $query->where('title', 'like', '%'.$search.'%')
-                    ->orWhere('description', 'like', '%'.$search.'%');
+                $query->whereLike('title', '%'.$search.'%')
+                    ->orWhereLike('description', '%'.$search.'%');
             });
         }
 
@@ -59,7 +59,7 @@ class TravelController extends Controller
     public function reviews(Request $request)
     {
         return view('home.reviews', [
-            'reviews' => Review::with('user')->latest('id')->paginate(10),
+            'reviews' => Review::with('user:id,name')->latest('id')->paginate(10),
             'myReview' => $request->user() ? Review::where('user_id', $request->user()->id)->first() : null,
         ]);
     }

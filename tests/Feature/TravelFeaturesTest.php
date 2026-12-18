@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\ContactMessage;
-use App\Models\reservation;
+use App\Models\Reservation;
 use App\Models\Review;
 use App\Models\Trip;
 use App\Models\User;
@@ -23,6 +23,7 @@ it('searches and filters real trips and hides unavailable trips', function () {
     $this->get('/services/beach')->assertOk()->assertSee($beach->title)->assertDontSee($safari->title);
     $this->get('/services/safaris')->assertOk()->assertSee($safari->title)->assertDontSee($beach->title);
     $this->get('/search?q=Zanzibar')->assertOk()->assertSee($beach->title)->assertDontSee($safari->title);
+    $this->get('/search?q=zanzibar')->assertOk()->assertSee($beach->title)->assertDontSee($safari->title);
     $this->get('/search?q=notfound')->assertOk()->assertSee('No trips match your search.');
     $this->get('/trips/'.$safari->slug)->assertOk()->assertSee('Request this trip');
     $this->get('/trips/'.$hidden->slug)->assertNotFound();
@@ -44,7 +45,7 @@ it('allows repeat reservations and rejects hidden trips and invalid booking valu
     $data = [...bookingData(), 'trip_id' => $trip->id, 'phoneNumber' => '+212 600-000-001'];
     $this->actingAs($user)->post('/reservation/store', $data)->assertSessionHasNoErrors();
     $this->post('/reservation/store', $data)->assertSessionHasNoErrors();
-    expect(reservation::count())->toBe(2);
+    expect(Reservation::count())->toBe(2);
     $this->post('/reservation/store', [...$data, 'numberNight' => 61])->assertSessionHasErrors('numberNight');
     $this->post('/reservation/store', [...$data, 'phoneNumber' => '-------'])->assertSessionHasErrors('phoneNumber');
     $this->post('/reservation/store', [...$data, 'dateReservation' => now()->subDay()->toDateString()])->assertSessionHasErrors('dateReservation');
@@ -56,7 +57,7 @@ it('allows repeat reservations and rejects hidden trips and invalid booking valu
 it('preserves historical bookings when a trip is archived', function () {
     $trip = featureTrip();
     $user = User::factory()->create();
-    $booking = reservation::create([...bookingData(), 'trip_id' => $trip->id, 'user_id' => $user->id]);
+    $booking = Reservation::create([...bookingData(), 'trip_id' => $trip->id, 'user_id' => $user->id]);
     $trip->delete();
     $this->actingAs($user)->get('/reservation/'.$booking->id)->assertOk()->assertSee($trip->title);
     $this->get('/reservation/'.$booking->id.'/edit')->assertOk()->assertSee($trip->title);
@@ -66,7 +67,7 @@ it('preserves historical bookings when a trip is archived', function () {
 it('supports confirmation and owner cancellation without reopening cancelled bookings', function () {
     $owner = User::factory()->create();
     $admin = User::factory()->create(['isAdmin' => 1]);
-    $booking = reservation::create([...bookingData(), 'user_id' => $owner->id]);
+    $booking = Reservation::create([...bookingData(), 'user_id' => $owner->id]);
     $this->actingAs($admin)->put('/admin/reservations/'.$booking->id.'/status', ['status' => 'confirmed'])->assertSessionHasNoErrors();
     expect($booking->fresh()->status)->toBe('confirmed');
     $this->get('/admin/reservations?status=confirmed')->assertOk()->assertSee($booking->fname);
@@ -81,7 +82,7 @@ it('supports confirmation and owner cancellation without reopening cancelled boo
 it('requires a new confirmation after editing a confirmed booking', function () {
     $owner = User::factory()->create();
     $data = bookingData();
-    $booking = reservation::create([...$data, 'user_id' => $owner->id, 'status' => 'confirmed']);
+    $booking = Reservation::create([...$data, 'user_id' => $owner->id, 'status' => 'confirmed']);
     $this->actingAs($owner)->put('/reservation/'.$booking->id.'/update', [...$data, 'numberNight' => 8, 'status' => 'confirmed'])->assertSessionHasNoErrors();
     expect($booking->fresh()->status)->toBe('pending');
 });
@@ -149,7 +150,7 @@ it('manages trip creation updates visibility and archival', function () {
 it('updates user roles prevents self lockout and deletes associated data', function () {
     $admin = User::factory()->create(['isAdmin' => 1]);
     $user = User::factory()->create();
-    $booking = reservation::create([...bookingData(), 'user_id' => $user->id]);
+    $booking = Reservation::create([...bookingData(), 'user_id' => $user->id]);
     Review::create(['user_id' => $user->id, 'rating' => 4, 'body' => 'A memorable trip with the team.']);
     $this->actingAs($admin)->get('/admin/users/'.$user->id.'/edit')->assertOk();
     $this->put('/admin/users/'.$user->id, ['name' => 'New name', 'email' => $user->email, 'isAdmin' => 1])->assertSessionHasNoErrors();
@@ -165,7 +166,7 @@ it('updates user roles prevents self lockout and deletes associated data', funct
 it('blocks ordinary users from every administrative action', function () {
     $trip = featureTrip();
     $user = User::factory()->create();
-    $booking = reservation::create([...bookingData(), 'user_id' => $user->id]);
+    $booking = Reservation::create([...bookingData(), 'user_id' => $user->id]);
     $message = ContactMessage::create(['name' => 'Traveler', 'email' => 'visitor@example.test', 'subject' => 'A question', 'message' => 'Help us choose a trip.']);
     $this->actingAs($user);
     foreach (['/admin/trips/create', '/admin/trips/'.$trip->id.'/edit', '/admin/reservations', '/admin/users/'.$user->id.'/edit', '/admin/messages', '/admin/reviews'] as $url) {
@@ -292,7 +293,7 @@ it('paginates the catalog reviews profile reservations and admin lists', functio
         featureTrip(['title' => sprintf('Trip %02d', $i)]);
         $reviewer = User::factory()->create();
         Review::create(['user_id' => $reviewer->id, 'rating' => 5, 'body' => 'Review number '.$i.' of our trip.']);
-        reservation::create([...bookingData(), 'user_id' => $user->id]);
+        Reservation::create([...bookingData(), 'user_id' => $user->id]);
     }
     $this->get('/services?page=2')->assertOk()->assertSee('Trip 10');
     $this->get('/reviews?page=2')->assertOk()->assertSee('Review number 1 of our trip.');

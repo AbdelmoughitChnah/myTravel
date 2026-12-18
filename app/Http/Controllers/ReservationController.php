@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\reservation;
+use App\Models\Reservation;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
-class reservationController extends Controller
+class ReservationController extends Controller
 {
     public function index(Request $request)
     {
@@ -21,7 +21,7 @@ class reservationController extends Controller
         ]);
     }
 
-    private function validatedReservation(Request $request, ?reservation $reservation = null): array
+    private function validatedReservation(Request $request, ?Reservation $reservation = null): array
     {
         return $request->validate([
             'trip_id' => ['required', 'integer', Rule::exists('trips', 'id')->where(function ($query) use ($reservation) {
@@ -45,9 +45,9 @@ class reservationController extends Controller
         ]);
     }
 
-    private function accessibleReservation($id): reservation
+    private function accessibleReservation($id): Reservation
     {
-        $query = reservation::query();
+        $query = Reservation::query();
         if (Auth::user()->isAdmin !== 1) {
             $query->where('user_id', Auth::id());
         }
@@ -57,7 +57,7 @@ class reservationController extends Controller
 
     public function reservationStore(Request $request)
     {
-        $reservation = reservation::create([
+        $reservation = Reservation::create([
             ...$this->validatedReservation($request),
             'user_id' => Auth::id(),
         ]);
@@ -96,7 +96,7 @@ class reservationController extends Controller
 
     public function destroyreservation($id)
     {
-        reservation::findOrFail($id)->delete();
+        Reservation::findOrFail($id)->delete();
 
         return redirect()->route('reservationUser')->with('success', 'Reservation deleted successfully');
     }

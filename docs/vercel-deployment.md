@@ -7,7 +7,7 @@ MyTravel runs as a PHP serverless function on Vercel. No Docker installation, co
 - `vercel.json`: selects the pinned `vercel-php@0.7.4` runtime (PHP 8.3), builds static assets, and routes application requests to PHP.
 - `api/index.php`: boots Laravel and puts disposable framework caches and compiled views under `/tmp`.
 - `api/php.ini`: disables public error output and PHP version disclosure.
-- `deployment/build-static.mjs`: publishes only assets and robots.txt to `dist`; PHP source is never published as static content.
+- `deployment/build-static.mjs`: rebuilds `dist` from an explicit allowlist of assets, favicon and robots.txt, and minifies CSS/JavaScript with esbuild. PHP source is never published as static content.
 - `.vercelignore`: excludes environment files, the local database, dependencies, logs and browser test artifacts from uploads.
 
 The linked project is `mytravel` in the `abdelchpro-4470s-projects` team. Its Git repository is `AbdelmoughitChnah/myTravel`, with `main` as the production branch. Node.js 22 is selected for the community runtime.
@@ -16,7 +16,9 @@ The PHP runtime is community-maintained rather than an official Vercel runtime, 
 
 ## Runtime configuration
 
-Configure environment values in Vercel, never in source control:
+Configure environment values in Vercel, never in source control. Pull CLI environment files into `.vercel/` (for example `vercel env pull .vercel/.env.preview.local`) rather than the repository root: a token-only `.env.local` shadows Laravel's development `.env`.
+
+Required production settings:
 
 | Variable | Value or purpose |
 | --- | --- |
@@ -41,7 +43,9 @@ Apply migrations against the intended online database before promoting a deploym
 
 Do not run migrations or administrative bootstrap commands on every HTTP request. Use separate databases or database branches for previews that modify data. Never run the test suite against production data.
 
-## Release checks
+Pushes to GitHub `main` trigger production builds automatically. Verify the new deployment reaches Ready and check the public site after each push.
+
+## Manual release checks
 
 1. Run `php artisan test` and `npm run build:vercel`.
 2. Deploy a staged production build with `vercel deploy --prod --skip-domain`.

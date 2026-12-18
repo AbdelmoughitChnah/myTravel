@@ -4,7 +4,7 @@ Verified locally on Windows with PHP 8.2, Laravel 11, SQLite and the application
 
 ## Automated checks
 
-- `php artisan test --compact`: 49 tests passed, 309 assertions.
+- `php artisan test --compact`: 47 tests passed, 310 assertions.
 - `npm run build`: passed.
 - `php artisan view:cache`: passed.
 - `php artisan route:cache` followed by `php artisan route:clear`: passed.
@@ -26,6 +26,15 @@ The feature suite uses an isolated in-memory SQLite database. It covers:
 | Administration | Dashboard, trip CRUD/archival/restoration, user editing and roles, protected deletion, related data cleanup, admin creation command |
 | Access | Guest redirects, ordinary-user denial on admin operations, missing records, CSRF rejection |
 
+## Cleanup and performance
+
+- Removed unused authentication scaffolding, placeholder service templates, dashboard demo assets and duplicate JavaScript libraries.
+- Replaced the unused Vite/Tailwind toolchain with static asset minification and an explicit deployment allowlist.
+- Consolidated profile updates while retaining password, token and session protections.
+- Normalized controller/model filenames for case-sensitive production autoloading.
+- Reduced seven oversized photographs from 22.96 MB to 2.58 MB (about 89%) while preserving their URLs; added lazy loading to content images.
+- Catalog search uses case-insensitive matching on PostgreSQL as well as SQLite.
+
 ## Browser checks
 
 Checked actual forms and persisted database responses in Chromium:
@@ -46,7 +55,7 @@ Public-page checks found no broken images, page script errors or horizontal over
 ## Configuration boundaries
 
 - Email transport is currently `log`. Password reset generation is tested using Laravel notification interception; delivery to a real inbox requires SMTP configuration and has not been verified against an external provider.
-- The local runtime and tests use SQLite. MySQL remains configurable, but an external MySQL instance was not used for this verification.
+- Automated feature tests use SQLite. The Vercel production deployment uses Neon PostgreSQL; public pages, administrator login and contact persistence have been verified there. MySQL remains configurable but has not been tested against an external instance.
 - Starter trips are editable examples. Operators should supply their final itineraries and availability before accepting real reservation requests.
 - Reservations request a quote and manual confirmation. Online payments and automatic inventory allocation are outside this application's implemented workflow.
 - Create a permanent administrator with `php artisan admin:create`; no shared administrator password is seeded.

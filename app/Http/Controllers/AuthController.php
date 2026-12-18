@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth as FacadesAuth;
+use Illuminate\Support\Facades\Auth;
 
-class auth extends Controller
+class AuthController extends Controller
 {
     public function register()
     {
@@ -20,10 +20,10 @@ class auth extends Controller
             'emailUser' => 'required|email|unique:users,email',
             'passUser' => 'required|string|min:8|confirmed',
         ]);
-        $user = User::create([
+        User::create([
             'name' => $request->input('nameUser'),
             'email' => $request->input('emailUser'),
-            'password' => bcrypt($request->input('passUser')), // Hash the password
+            'password' => bcrypt($request->input('passUser')),
         ]);
 
         return redirect()->route('login')->with('success', 'Account created. Please log in.');
@@ -41,13 +41,12 @@ class auth extends Controller
             'passUser' => 'required|string',
         ]);
 
-        // Attempt to log in using the credentials provided
         $credentials = [
             'email' => $request->input('emailUser'),
             'password' => $request->input('passUser'),
         ];
 
-        if (FacadesAuth::attempt($credentials)) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('dashboardUser'))->with('success', 'Login successful!');
@@ -58,7 +57,7 @@ class auth extends Controller
 
     public function logout(Request $request)
     {
-        FacadesAuth::logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

@@ -5,8 +5,8 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>About us | MyTravel</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="icon" href="/assets/images/favicon.ico">
+<title>About us | MyTravel</title>
   <link rel="preconnect" href="//fonts.gstatic.com">
   <link href="//fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Template CSS -->
@@ -45,7 +45,7 @@
           </div>
           <div class="col-lg-5 mt-lg-0 mt-4">
             <div class="position-relative">
-              <img src="/assets/images/Feature_Image_KiliWithElephants.webp" alt="" class="radius-image img-fluid">
+              <img loading="lazy" decoding="async" src="/assets/images/Feature_Image_KiliWithElephants.webp" alt="" class="radius-image img-fluid">
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@
             <div class="box-wrap">
               <div class="box-wrap-grid">
                 <div class="icon">
-                  <span class="fa fa-money-bill"></span>
+                  <span class="fa fa-money"></span>
                 </div>
                 <div class="info">
                   <h4><a href="/contactUs">SAVE MONEY</a></h4>
@@ -79,7 +79,7 @@
             <div class="box-wrap">
               <div class="box-wrap-grid">
                 <div class="icon">
-                  <span class="fa fa-map-location-dot"></span>
+                  <span class="fa fa-map-marker"></span>
                 </div>
                 <div class="info">
                   <h4><a href="/contactUs">Know When & Where To go </a></h4>
@@ -93,7 +93,7 @@
             <div class="box-wrap">
               <div class="box-wrap-grid">
                 <div class="icon">
-                  <span class="fa fa-circle-question"></span>
+                  <span class="fa fa-question-circle"></span>
                 </div>
                 <div class="info">
                   <h4><a href="/contactUs">Efficient , Responcive Service </a></h4>
@@ -107,7 +107,7 @@
             <div class="box-wrap">
               <div class="box-wrap-grid">
                 <div class="icon">
-                  <i class="fa fa-certificate fa-xl" style="color: #ff0000;"></i>
+                  <i class="fa fa-certificate" style="color: #ff0000;"></i>
                 </div>
                 <div class="info">
                   <h4><a href="/contactUs">We Are Independent </a></h4>
@@ -121,7 +121,7 @@
             <div class="box-wrap">
               <div class="box-wrap-grid">
                 <div class="icon">
-                  <i class="fa-solid fa-rotate" style="color: #ff0000;"></i>
+                  <i class="fa fa-refresh" style="color: #ff0000;"></i>
                 </div>
                 <div class="info">
                   <h4><a href="/contactUs">Always Evolving </a></h4>
@@ -154,7 +154,7 @@
           </ul>
         </div>
         <div class="col-lg-6 bottom-right-grids pl-lg-5 mt-lg-0 mt-5">
-          <img src="/assets/images/IMG-20240507-WA0002.jpg" alt="" class="radius-image img-fluid">
+          <img loading="lazy" decoding="async" src="/assets/images/IMG-20240507-WA0002.jpg" alt="" class="radius-image img-fluid">
         </div>
       </div>
     </div>
@@ -169,7 +169,7 @@
 
         <div class="col-lg-6 col-md-5 mt-lg-5 mt-4  team-info text-center">
           <div class="column position-relative">
-            <a href="/contactUs"><img src="/assets/images/pius.jpg" alt="" class="img-fluid rounded team-image" /></a>
+            <a href="/contactUs"><img loading="lazy" decoding="async" src="/assets/images/pius.jpg" alt="" class="img-fluid rounded team-image" /></a>
           </div>
           <div class="column">
             <h3 class="name-pos"><a href="/contactUs">Pius Laurian</a></h3>
@@ -186,7 +186,7 @@
         </div>
         <div class="col-lg-6 col-md-5 mt-lg-5 mt-4  team-info text-center">
           <div class="column position-relative">
-            <a href="/contactUs"><img src="/assets/images/jackline.jpg" alt="" class="img-fluid rounded team-image" /></a>
+            <a href="/contactUs"><img loading="lazy" decoding="async" src="/assets/images/jackline.jpg" alt="" class="img-fluid rounded team-image" /></a>
           </div>
           <div class="column">
             <h3 class="name-pos"><a href="/contactUs">Jackline Vennance</a></h3>

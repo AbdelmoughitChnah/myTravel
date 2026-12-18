@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MyTravel Administration</title><link rel="stylesheet" href="/assets/css/bootstrap.min.css"><style>nav{gap:.5rem}main label{display:block;margin:1rem 0 .35rem}main .form-control{max-width:800px}nav form{margin:0}.table td{vertical-align:middle}main{min-height:80vh}button{cursor:pointer}</style></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/assets/images/favicon.ico">
+<title>MyTravel Administration</title><link rel="stylesheet" href="/assets/css/bootstrap.min.css"><link rel="stylesheet" href="/assets/css/admin.css"></head>
 <body>
 <nav class="navbar navbar-light bg-light d-flex flex-wrap" aria-label="Admin navigation">
 <a class="navbar-brand" href="{{ route('dashboardAdmin') }}">MyTravel Admin</a>

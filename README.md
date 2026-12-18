@@ -2,6 +2,10 @@
 
 A Laravel travel reservation application for Tanzania safaris, mountain treks and beach holidays.
 
+Live site: [mytravel-iota.vercel.app](https://mytravel-iota.vercel.app). Hosted on Vercel with Neon PostgreSQL, without Docker.
+
+Built with PHP 8.2+, Laravel 11, Blade, Bootstrap and jQuery. A small esbuild task minifies and packages static assets for deployment.
+
 ## Implemented features
 
 - Public trip catalog, category filters, search and individual trip pages.
@@ -18,7 +22,7 @@ Reservations are requests for an itinerary and quote. The application does not c
 
 ## Local setup
 
-Requires PHP 8.2+ with PDO SQLite or MySQL, Composer, Node.js and npm.
+Requires PHP 8.2+ with the PDO driver for SQLite, MySQL or PostgreSQL, Composer, Node.js 22 and npm.
 
 ```powershell
 composer install
@@ -43,11 +47,13 @@ php artisan serve --host=127.0.0.1 --port=8010
 
 Open http://127.0.0.1:8010. Set `APP_URL=http://127.0.0.1:8010` in `.env` for links generated outside HTTP requests. The seed command creates three starter itineraries without creating users or shared passwords. Running the seeder again preserves existing trip edits.
 
-The Blade pages use the assets in `public/assets`. Use `npm run dev` when developing the Vite assets, or `composer run dev` to start Laravel, the queue worker and Vite together. The combined command omits the optional Pail log viewer because Pail requires `pcntl`, which is unavailable on Windows.
+The Blade pages load assets directly from `public/assets`, so local CSS and JavaScript edits need no watcher. `npm run build` produces a clean `dist` directory with minified static assets for Vercel. It excludes PHP source, environment files and databases. `composer run dev` starts Laravel on its default port 8000.
+
+For PostgreSQL, set `DB_CONNECTION=pgsql` and the connection fields or a private `DATABASE_URL`. Production uses persistent PostgreSQL for data, sessions and cache.
 
 ## Administrator access
 
-For hosting on Vercel, see [docs/vercel-deployment.md](docs/vercel-deployment.md).
+Production deploys automatically from GitHub `main`. For configuration and manual release checks, see [docs/vercel-deployment.md](docs/vercel-deployment.md).
 
 Create the first administrator interactively:
 
@@ -72,16 +78,18 @@ php artisan view:cache
 composer validate --no-check-publish
 ```
 
-Feature tests use an isolated in-memory SQLite database. See [docs/verification.md](docs/verification.md) for the tested workflows and environment limits.
+The current suite passes 47 feature tests with 310 assertions. Feature tests use an isolated in-memory SQLite database. See [docs/verification.md](docs/verification.md) for the tested workflows and environment limits.
 
 ## Structure
 
 ```text
+app/Actions/            Shared profile update and session handling
 app/Http/Controllers/   HTTP handlers and validation
 app/Models/             Users, trips, reservations, reviews and messages
 routes/                 HTTP routes and the admin creation command
 resources/views/        Public and administrator Blade pages
-public/assets/          Bundled styles, scripts, fonts and imagery
+public/assets/          Source styles, scripts, fonts and optimized imagery
+deployment/             Static packaging and minification task
 database/               Migrations and starter trip seeder
 tests/Feature/          Integration and access-control tests
 ```

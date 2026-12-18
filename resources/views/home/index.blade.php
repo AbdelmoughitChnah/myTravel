@@ -5,7 +5,8 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>My travel Safari</title>
+  <link rel="icon" href="/assets/images/favicon.ico">
+<title>My travel Safari</title>
   <link href="//fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Template CSS -->
@@ -177,7 +178,7 @@
           </div>
           <div class="col-lg-5 mt-lg-0 mt-4">
             <div class="position-relative">
-              <img src="/assets/images/b3.jpg" alt="" class="radius-image img-fluid">
+              <img loading="lazy" decoding="async" src="/assets/images/b3.jpg" alt="" class="radius-image img-fluid">
             </div>
           </div>
         </div>
@@ -191,7 +192,7 @@
         <div class="row">
           <div class="col-lg-6 left-wthree-img">
             <div class="position-relative">
-              <img src="/assets/images/bg2.jpg" alt="" class="radius-image img-fluid">
+              <img loading="lazy" decoding="async" src="/assets/images/bg2.jpg" alt="" class="radius-image img-fluid">
 
             </div>
           </div>
@@ -228,7 +229,7 @@
           </ul>
         </div>
         <div class="col-lg-6 bottom-right-grids pl-lg-5 mt-lg-0 mt-5">
-          <img src="/assets/images/b4.jpg" alt="" class="radius-image img-fluid">
+          <img loading="lazy" decoding="async" src="/assets/images/b4.jpg" alt="" class="radius-image img-fluid">
         </div>
       </div>
     </div>
